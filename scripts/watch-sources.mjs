@@ -1,6 +1,8 @@
-// node scripts/watch-sources.mjs [--all | --focus] [--json] [--dry-run]
+// node scripts/watch-sources.mjs [--all | --focus | --failed] [--json] [--dry-run]
 // 变更是正常结果。抓取不完整退出 2；CI 用 --ci 先通知和保存，再按报告判定。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
@@ -90,12 +92,32 @@ export function inspect(raw, job, cfg) {
   return {hash, linkHash, hits, notices};
 }
 
+const userAgent = 'kaoyan-hub-watch/2.0 (+https://github.com/Nishino0525Nanase/kaoyan-hub)';
+const run = promisify(execFile);
+
+// For a transport failure try IPv4 once with an independent connection timeout.
+// Do not use this path for access denials, certificate failures or verification pages.
+async function retryIPv4(url, detail) {
+  const args = ['-q','-4','-sS','--compressed','--connect-timeout','12','--max-time','35',
+    '--proto','=http,https','--proto-redir',url.startsWith('https:') ? '=https' : '=http,https',
+    '--max-redirs','5','-A',userAgent,'-w','%{response_code}'];
+  if (!detail) args.push('--location');
+  const {stdout} = await run('curl',[...args,'--',url],{encoding:'buffer',maxBuffer:8*1024*1024,timeout:38000});
+  const code = stdout.subarray(-3).toString();
+  if (!/^2[0-9]{2}$/.test(code)) throw Error('HTTP ' + code);
+  return decode(stdout.subarray(0,-3),'');
+}
+
 async function fetchPage(url, detail = false) {
   const res = await fetch(url, { signal: AbortSignal.timeout(35000), redirect: detail ? 'error' : 'follow',
-    headers: {'User-Agent':'kaoyan-hub-watch/2.0 (+https://github.com/Nishino0525Nanase/kaoyan-hub)'} });
+    headers: {'User-Agent':userAgent} });
   if (!res.ok) { await res.body?.cancel(); throw Error('HTTP ' + res.status); }
   const buf = Buffer.from(await res.arrayBuffer());
-  const declaration = (res.headers.get('content-type') || '') + ' ' + buf.subarray(0,2048).toString('latin1');
+  return decode(buf,res.headers.get('content-type') || '');
+}
+
+function decode(buf,contentType) {
+  const declaration = contentType + ' ' + buf.subarray(0,2048).toString('latin1');
   const charset = declaration.match(/charset\s*=\s*["']?([\w-]+)/i)?.[1] || 'utf-8';
   try { return new TextDecoder(/^gb2312$/i.test(charset) ? 'gbk' : charset).decode(buf); }
   catch { return buf.toString('utf8'); }
@@ -108,13 +130,23 @@ async function grab(url, detail) {
     catch (e) {
       if (i || /^HTTP 4(?!08|29)/.test(describe(e))) throw e;
       await new Promise(resolve => setTimeout(resolve, 2000));
+      if (/^(ETIMEDOUT|UND_ERR_CONNECT_TIMEOUT|UND_ERR_SOCKET|ECONNRESET|ENETUNREACH)$/.test(describe(e)) || e.name === 'TimeoutError') {
+        try { return await retryIPv4(url,detail); }
+        catch (retry) {
+          if (retry.code === 'ENOENT') continue;
+          const reason = retry.code === 28 ? '超时' : retry.code ? 'curl ' + retry.code : describe(retry);
+          throw Error(describe(e) + ' / IPv4 ' + reason);
+        }
+      }
     }
   }
 }
 
 export async function check(cfg, state, mode, load = grab, date = beijingDate()) {
   const month = Number(date.slice(5,7));
-  const jobs = select(cfg, month, mode);
+  const retry = mode === 'failed';
+  const jobs = select(cfg, month, retry ? 'all' : mode).filter(j => !retry || state[j.id]?.failures);
+  if (retry && !jobs.length) return {checkedAt:date,month,mode,year:cfg.admissionYear,checked:0,rows:[],failed:0,changed:0,baselines:0};
   if (!jobs.length || new Set(jobs.map(j=>j.id)).size !== jobs.length) throw Error('检查清单为空或 ID 重复');
   const details = new Map();
   async function visit(job) {
@@ -176,7 +208,7 @@ export async function check(cfg, state, mode, load = grab, date = beijingDate())
 
 async function main() {
   const args = process.argv.slice(2);
-  const mode = args.includes('--all') ? 'all' : args.includes('--focus') ? 'focus' : 'season';
+  const mode = args.includes('--all') ? 'all' : args.includes('--failed') ? 'failed' : args.includes('--focus') ? 'focus' : 'season';
   const statePath = 'data/.watch-state.json';
   const state = existsSync(file(statePath)) ? read(statePath) : {};
   const report = await check(read('data/watch-targets.json'), state, mode);

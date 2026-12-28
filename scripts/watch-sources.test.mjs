@@ -73,3 +73,25 @@ test('普通页面文本相同也能发现链接变化',async()=>{
   const state={};
   for (const num of [1,2]) assert.equal((await run(regular,state,async()=>list(num))).changed,num-1);
 });
+test('失败复查跨季节，只查失败来源，恢复后清空',async()=>{
+  const state = {[chsi.id]:{failures:1}};
+  const visited=[];
+  const visit=async url=>{visited.push(url);return page+'调剂服务系统';};
+  const r=await check(cfg,state,'failed',visit,'2026-12-28');
+  assert.equal(r.checked,1);
+  assert.equal(r.failed,0);
+  assert.ok(r.rows[0].recovered);
+  assert.deepEqual(visited,[chsi.url]);
+  assert.equal((await check(cfg,state,'failed',visit,'2026-12-28')).checked,0);
+});
+test('模拟连接超时后用 IPv4 读取测试服务器，确认成功响应可解析',async t=>{
+  const {createServer} = await import('node:http');
+  const server=createServer((req,res)=>res.end(page));
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>server.close());
+  t.mock.method(globalThis,'fetch',async()=>{throw Error('ETIMEDOUT');});
+  const item={...regular,url:'http://127.0.0.1:'+server.address().port+'/'};
+  const r=await run(item,{},undefined);
+  assert.deepEqual(r.rows[0].errors,[]);
+  assert.equal(r.baselines,1);
+});
