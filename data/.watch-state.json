@@ -1,244 +1,433 @@
 {
  "chsi-zsml": {
-  "hash": "a7803b13b04e2706",
-  "seenAt": "2026-09-29",
+  "hash": "dde0c9925e69f79f",
+  "linkHash": "539b9638110a7085",
   "hits": [
    "专业目录",
-   "招生"
-  ]
+   "招生",
+   "成绩查询",
+   "成绩",
+   "复试",
+   "分数线",
+   "调剂",
+   "统考"
+  ],
+  "url": "https://yz.chsi.com.cn/zsml/",
+  "seenAt": "2026-12-28"
  },
  "school:清华大学": {
   "hash": "64676e2c42629980",
   "seenAt": "2026-09-22",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:北京大学": {
   "hash": "97bf5e82aa09845e",
   "seenAt": "2026-09-22",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:北京航空航天大学": {
-  "hash": "eaa683e655dd7469",
-  "seenAt": "2026-09-29",
+  "hash": "ed8a3ca4b4848f76",
+  "linkHash": "1a57a1768e8658e1",
   "hits": [
    "初试科目"
-  ]
+  ],
+  "url": "https://yzb.buaa.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:北京理工大学": {
-  "hash": "8e8471959e491ecb",
-  "seenAt": "2026-09-22",
-  "hits": []
+  "hash": "8f290b42c85471d1",
+  "linkHash": "2e9b69736f8222d5",
+  "hits": [],
+  "url": "https://grd.bit.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:北京科技大学": {
   "hash": "48772f59007e6c38",
   "seenAt": "2026-09-29",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:天津大学": {
   "hash": "aeb751b2be47f43d",
   "seenAt": "2026-09-29",
   "hits": [
    "初试科目"
-  ]
+  ],
+  "failures": 1
  },
  "school:南开大学": {
   "hash": "0542e86d9acc89f8",
   "seenAt": "2026-09-22",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "moe-policy": {
   "hash": "b749bdacf760efd7",
-  "seenAt": "2026-10-27",
-  "hits": []
+  "linkHash": "4b25bab53f6ff8e6",
+  "hits": [],
+  "url": "http://www.moe.gov.cn/jyb_xxgk/",
+  "seenAt": "2026-10-27"
  },
  "school:哈尔滨工业大学": {
   "hash": "be7a47b0552c92f1",
   "seenAt": "2026-09-22",
   "hits": [
    "科目调整"
-  ]
+  ],
+  "failures": 1
  },
  "school:东北大学": {
   "hash": "9602a21b214164c2",
   "seenAt": "2026-08-24",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:哈尔滨工程大学": {
-  "hash": "090f66d73698f7de",
-  "seenAt": "2026-09-29",
-  "hits": []
+  "hash": "658ef19ca8d1e11b",
+  "linkHash": "646152eb411f06c2",
+  "hits": [
+   "成绩查询",
+   "初试成绩",
+   "成绩",
+   "招生计划"
+  ],
+  "url": "https://yzb.hrbeu.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:东北师范大学": {
-  "hash": "b234d9d0992e63a5",
-  "seenAt": "2026-09-29",
+  "hash": "4ab165a421cf1a72",
+  "linkHash": "7825eac1da2c08da",
   "hits": [
-   "招生专业目录"
-  ]
+   "招生专业目录",
+   "录取",
+   "统考"
+  ],
+  "url": "https://yjsy.nenu.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:同济大学": {
   "hash": "58873be1989c11a7",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:上海交通大学": {
   "hash": "cd2ef5789f8d6eca",
   "seenAt": "2026-09-29",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:南京大学": {
   "hash": "b3b97d0a0688782b",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:华东师范大学": {
   "hash": "4449941d8bd5fce9",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:杭州电子科技大学": {
-  "hash": "7d1f472b9e175aa3",
-  "seenAt": "2026-09-29",
-  "hits": []
+  "hash": "e9dcefa96684db6e",
+  "linkHash": "aa24de421daf0a3d",
+  "hits": [
+   "录取"
+  ],
+  "url": "https://grs.hdu.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:中国科学技术大学": {
-  "hash": "770938b9c77ed62e",
-  "seenAt": "2026-09-29",
-  "hits": []
+  "hash": "8b74be1d176e5683",
+  "linkHash": "6061260305bbe376",
+  "hits": [
+   "复试"
+  ],
+  "url": "https://yz.ustc.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:山东大学": {
   "hash": "8e1b397d448ad298",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:华中科技大学": {
   "hash": "389c61db5c9bd120",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:武汉大学": {
   "hash": "2633da9a1a2ff371",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:中南大学": {
-  "hash": "162b441d65199166",
-  "seenAt": "2026-09-22",
-  "hits": []
+  "hash": "d12df7376307ac36",
+  "linkHash": "f02cd91d43adacc1",
+  "hits": [
+   "初试成绩",
+   "复核",
+   "成绩",
+   "复试",
+   "基本要求",
+   "调剂",
+   "录取",
+   "统考"
+  ],
+  "url": "https://yz.csu.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:四川大学": {
   "hash": "7adc2b226562b0fb",
   "seenAt": "2026-09-22",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:电子科技大学": {
   "hash": "dcff74f7fddc6c20",
   "seenAt": "2026-09-22",
   "hits": [
    "参考书目"
-  ]
+  ],
+  "failures": 1
  },
  "school:西安交通大学": {
-  "hash": "3ace919058d182fa",
-  "seenAt": "2026-09-22",
+  "hash": "adc053a9132897a6",
+  "linkHash": "bd42b732a94240b8",
   "hits": [
-   "招生专业目录"
-  ]
+   "招生专业目录",
+   "复试"
+  ],
+  "url": "https://yz.xjtu.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:西北工业大学": {
-  "hash": "cfe42d4188313e01",
-  "seenAt": "2026-09-29",
-  "hits": []
+  "hash": "74048c5e75520c0a",
+  "linkHash": "ceace98d1a0a01db",
+  "hits": [
+   "复试",
+   "分数线"
+  ],
+  "url": "https://yzb.nwpu.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:西安电子科技大学": {
   "hash": "2ba607dde508685f",
   "seenAt": "2026-09-29",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:中央财经大学": {
-  "hash": "c28bcd2f7b1c2279",
-  "seenAt": "2026-09-29",
-  "hits": []
+  "hash": "e29b0c8319e7f7ad",
+  "linkHash": "9935553b86b1de75",
+  "hits": [
+   "录取",
+   "递补",
+   "补录"
+  ],
+  "url": "https://gs.cufe.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:上海财经大学": {
   "hash": "29abc31e8922f77d",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:西南财经大学": {
   "hash": "f39b05965ffb5a60",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:复旦大学": {
   "hash": "d6f25d91c5714c41",
   "seenAt": "2026-09-08",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:东南大学": {
   "hash": "babd518eb3986f41",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:南京航空航天大学": {
-  "hash": "7042b449557f7429",
-  "seenAt": "2026-09-22",
-  "hits": []
+  "hash": "533d7eb5fbaef3a0",
+  "linkHash": "996d5ab394e5c53c",
+  "hits": [],
+  "url": "https://www.graduate.nuaa.edu.cn/",
+  "seenAt": "2026-12-28"
  },
  "school:南京理工大学": {
   "hash": "884afa97fbc4a1cc",
   "seenAt": "2026-09-15",
   "hits": [
    "参考书目"
-  ]
+  ],
+  "failures": 1
  },
  "school:南京邮电大学": {
   "hash": "68da7145d4087372",
   "seenAt": "2026-09-08",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:湖南大学": {
   "hash": "52fd19a5b1f7b014",
   "seenAt": "2026-09-22",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:中山大学": {
   "hash": "f9ee35a4b6109331",
   "seenAt": "2026-09-15",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
  },
  "school:华南理工大学": {
   "hash": "f2475e8ff1f8f4af",
   "seenAt": "2026-09-15",
   "hits": [
    "科目调整"
-  ]
+  ],
+  "failures": 1
  },
  "school:对外经济贸易大学": {
   "hash": "e3b0c44298fc1c14",
   "seenAt": "2026-09-08",
-  "hits": []
+  "hits": [],
+  "failures": 1
  },
  "school:中国人民大学": {
   "hash": "ca6b31991b0d0ad3",
   "seenAt": "2026-09-22",
   "hits": [
    "招生专业目录"
-  ]
+  ],
+  "failures": 1
+ },
+ "chsi-tj": {
+  "hash": "aa61078a3fbb4900",
+  "linkHash": "01a633dbdded8940",
+  "hits": [
+   "调剂服务系统",
+   "调剂意向采集",
+   "已关闭",
+   "成绩查询",
+   "成绩",
+   "复试",
+   "分数线",
+   "国家线",
+   "基本要求",
+   "调剂",
+   "意向采集",
+   "录取",
+   "统考"
+  ],
+  "url": "https://yz.chsi.com.cn/yztj/",
+  "seenAt": "2026-12-28"
+ },
+ "national-line": {
+  "hash": "2c5d5d0240dc3c5b",
+  "linkHash": "824ef6fb67dd6de6",
+  "hits": [
+   "国家线",
+   "分数线",
+   "成绩查询",
+   "初试成绩",
+   "成绩",
+   "复试",
+   "调剂",
+   "统考"
+  ],
+  "url": "https://yz.chsi.com.cn/kyzx/zt/kyfs.shtml",
+  "seenAt": "2026-12-28"
+ },
+ "sysu-masters": {
+  "failures": 1
+ },
+ "gd-masters": {
+  "hash": "95d737a6562053fd",
+  "linkHash": "89be65a3e61bc455",
+  "hits": [
+   "成绩"
+  ],
+  "notices": {},
+  "url": "https://eea.gd.gov.cn/yjsks/index.html",
+  "seenAt": "2026-12-28"
+ },
+ "chsi-policy": {
+  "hash": "5f1a04b4408a35a5",
+  "linkHash": "73fdf15b99f47961",
+  "hits": [
+   "成绩查询",
+   "成绩",
+   "招生规模",
+   "复试",
+   "分数线",
+   "招生计划",
+   "调剂",
+   "录取",
+   "统考"
+  ],
+  "notices": {},
+  "url": "https://yz.chsi.com.cn/kyzx/jybzc/",
+  "seenAt": "2026-12-28"
+ },
+ "chsi-score": {
+  "hash": "c3a494704a52a8aa",
+  "linkHash": "94eca5619b2f27f9",
+  "hits": [
+   "初试成绩",
+   "成绩查询",
+   "成绩",
+   "复试",
+   "分数线",
+   "调剂",
+   "统考"
+  ],
+  "url": "https://yz.chsi.com.cn/apply/cjcx/",
+  "seenAt": "2026-12-28"
+ },
+ "soet-masters": {
+  "failures": 1
+ },
+ "soet-notice": {
+  "failures": 1
+ },
+ "cdgdc": {
+  "failures": 1
+ },
+ "school:北京邮电大学": {
+  "failures": 1
+ },
+ "school:浙江大学": {
+  "failures": 1
+ },
+ "school:厦门大学": {
+  "failures": 1
  }
 }
