@@ -2,7 +2,15 @@ name: 数据源守望
 
 on:
   schedule:
-    - cron: '23 22 * * 1'      # 每周一 UTC 22:23（北京时间周二早 6:23）
+    - cron: '23 0,6,12,18 * 2-4 *'
+      timezone: Asia/Shanghai
+    - cron: '23 6 * 1,5-12 2'
+      timezone: Asia/Shanghai
+    - cron: '23 6 * 1,5,6,12 0,1,3-6'
+      timezone: Asia/Shanghai
+  push:
+    branches: [main]
+    paths: ['data/watch-targets.json']
   workflow_dispatch:
     inputs:
       all:
@@ -14,64 +22,77 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: watch-sources
+  cancel-in-progress: false
+
 jobs:
   watch:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 24
 
-      - name: 抓取并比对数据源
-        id: watch
-        continue-on-error: true
-        run: node scripts/watch-sources.mjs ${{ inputs.all && '--all' || '' }}
+      - name: 回归测试
+        run: node --test scripts/watch-sources.test.mjs
 
-      - name: 提交更新后的基线
+      - name: 抓取并核对公告
+        env:
+          FULL: ${{ github.event_name == 'push' || inputs.all }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/.watch-state.json
-          git diff --staged --quiet || git commit -m "chore: 更新数据源守望基线 [skip ci]"
-          git push || true
+          mode=()
+          if [[ "$FULL" == true ]]; then
+            mode=(--all)
+          elif [[ "$SCHEDULE" == '23 6 * 1,5,6,12 0,1,3-6' ]]; then
+            mode=(--focus)
+          fi
+          node scripts/watch-sources.mjs --ci "${mode[@]}"
 
-      - name: 有变化就开 Issue
-        if: steps.watch.outcome == 'failure'
+      - name: 保存逐站报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: watch-report
+          path: watch-report.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: 汇总报告
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {render} from './scripts/watch-summary.mjs';
+          const env = process.env;
+          const report = JSON.parse(fs.readFileSync('watch-report.json','utf8'));
+          const run = env.GITHUB_SERVER_URL + '/' + env.GITHUB_REPOSITORY + '/actions/runs/' + env.GITHUB_RUN_ID;
+          const {issue,markdown} = render(report,run);
+          fs.appendFileSync(env.GITHUB_STEP_SUMMARY, markdown);
+          fs.writeFileSync('watch-issue.json', JSON.stringify(issue));
+          JS
+
+      - name: 按需开 Issue
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const r = JSON.parse(fs.readFileSync('watch-report.json', 'utf8'));
-            if (!r.changed.length) return;
+            const issue = JSON.parse(require('fs').readFileSync('watch-issue.json','utf8'));
+            if (issue) await github.rest.issues.create({...context.repo,...issue});
 
-            const hot = r.changed.filter(c => c.newHits && c.newHits.length);
-            let body = `数据源守望发现 **${r.changed.length}** 个页面有变化`;
-            if (hot.length) body += `，其中 **${hot.length}** 个出现了改考相关关键词`;
-            body += `。\n\n检查时间：${r.checkedAt}（${r.month} 月）\n\n`;
-            body += `> 这个任务只做**预警**：它能告诉你页面变了，但不会自动解析成数据——\n`;
-            body += `> 各校页面结构差异太大，自动解析必然出错，而本项目的底线是不出错误数据。\n`;
-            body += `> 请人工打开链接核对，再更新对应的 \`data/*.json\`。\n\n`;
+      - name: 通知成功后提交基线及连续失败状态
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/.watch-state.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: 更新数据源守望基线 [skip ci]"
+            git push origin HEAD:main
+          fi
 
-            if (hot.length) {
-              body += `## ⚠ 优先看这些（新出现关键词）\n\n`;
-              for (const c of hot) {
-                body += `- [ ] **${c.name}** — 新关键词：${c.newHits.join('、')}\n`;
-                body += `      ${c.url}\n      用途：${c.why}\n`;
-              }
-              body += `\n`;
-            }
-            const rest = r.changed.filter(c => !hot.includes(c));
-            if (rest.length) {
-              body += `## 其他变化\n\n`;
-              for (const c of rest) body += `- [ ] ${c.name} — ${c.url}\n`;
-            }
-            if (r.errors.length) {
-              body += `\n## 抓取失败（教育网常态，连续多周失败再处理）\n\n`;
-              for (const e of r.errors) body += `- ${e.name} — ${e.error}\n`;
-            }
-
-            await github.rest.issues.create({
-              owner: context.repo.owner, repo: context.repo.repo,
-              title: `数据源变化：${r.changed.length} 个页面（${r.checkedAt}）`,
-              body, labels: ['source-changed', 'data'],
-            });
+      - name: 校验抓取完整性
+        run: |
+          node -e "const r=require('./watch-report.json'); if (r.failed) throw Error(r.failed+' 个来源异常，见运行摘要')"
