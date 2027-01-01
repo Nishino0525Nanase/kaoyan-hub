@@ -556,7 +556,7 @@
   "seenAt": "2026-12-28"
  },
  "chsi-policy": {
-  "hash": "5f1a04b4408a35a5",
+  "hash": "be829475957c88ef",
   "linkHash": "73fdf15b99f47961",
   "hits": [
    "成绩查询",
@@ -574,7 +574,7 @@
   "seenAt": "2026-12-28"
  },
  "chsi-score": {
-  "hash": "c3a494704a52a8aa",
+  "hash": "25b219c514343c25",
   "linkHash": "94eca5619b2f27f9",
   "hits": [
    "初试成绩",
@@ -586,7 +586,7 @@
    "统考"
   ],
   "url": "https://yz.chsi.com.cn/apply/cjcx/",
-  "seenAt": "2026-12-28"
+  "seenAt": "2027-01-01"
  },
  "soet-masters": {
   "hash": "2546ce4fb088b580",
